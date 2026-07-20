@@ -1,28 +1,42 @@
+const situations = [
+  "Hiring your next employee?",
+  "Introducing AI into HR?",
+  "Building performance reviews?",
+  "Looking for better onboarding?",
+  "Trying to influence leadership?",
+  "Scaling your people team?",
+];
+
 export default function About() {
   return (
     <section id="about" className="bg-[#FAF9F7] pt-28 pb-24 px-6">
-      <div className="max-w-3xl mx-auto text-center">
-        {/* Heading with yellow accent underline */}
+      <div className="max-w-4xl mx-auto text-center">
+        {/* Heading */}
         <div className="inline-block mb-8">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#1C1C2A] leading-tight">
-            Built for HR people
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold bg-[linear-gradient(135deg,#1C1C2A_0%,#4A3D7A_40%,#9B6BFF_100%)] bg-clip-text text-transparent leading-tight">
+            Find people who&apos;ve already solved{" "}
+            <br className="hidden md:block" />
+            the HR challenge you&apos;re facing
           </h2>
-          <div
-            className="mt-2 mx-auto h-[6px] rounded-full"
-            style={{
-              background: "#9B6BFF",
-              width: "60%",
-            }}
-          />
         </div>
 
-        {/* Body */}
-        <p className="text-lg sm:text-xl text-[#1C1C2A]/75 leading-relaxed">
-          HR is changing fast. New challenges, new expectations, new ways of working.
-          <br /><br />
-          That&apos;s why we created We Hustle HR — a global community where HR professionals can learn from each other, exchange ideas, and build meaningful connections across companies, industries, and countries.
-          <br /><br />
-          Because the best growth happens when people learn together.
+        {/* Concrete situations — community chat bubbles */}
+        <div className="mt-6 mb-[5.18rem] flex flex-wrap justify-center gap-4">
+          {situations.map((question, i) => (
+            <p
+              key={question}
+              className={`bg-white shadow-md px-6 py-4 text-base sm:text-lg font-semibold text-[#1C1C2A] rounded-2xl transition-all duration-200 ease-out hover:-translate-y-2 hover:scale-105 hover:shadow-xl ${
+                i % 2 === 0 ? "hover:-rotate-2" : "hover:rotate-2"
+              }`}
+            >
+              {question}
+            </p>
+          ))}
+        </div>
+
+        {/* Closing */}
+        <p className="text-[1.375rem] sm:text-[1.65rem] font-bold text-[#1C1C2A]">
+          Ask. Learn. Share. Grow together.
         </p>
 
       </div>

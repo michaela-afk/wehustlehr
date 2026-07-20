@@ -3,9 +3,10 @@
 import { useEffect, useState } from "react";
 
 const links = [
-  { label: "About", href: "#about" },
-  { label: "Benefits", href: "#benefits" },
-  { label: "Events", href: "#events" },
+  { label: "About", href: "/#benefits" },
+  { label: "Benefits", href: "/#events" },
+  { label: "Events", href: "/events" },
+  { label: "Blog", href: "/blog" },
 ];
 
 export default function Nav() {
@@ -21,17 +22,17 @@ export default function Nav() {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 bg-[#1C1C2A] transition-shadow duration-300 ${
-        scrolled ? "shadow-lg" : "shadow-none"
+      className={`fixed top-0 left-0 right-0 z-50 transition-[background-color,box-shadow] duration-300 ${
+        scrolled ? "bg-[#1C1C2A] shadow-lg" : "bg-transparent shadow-none"
       }`}
     >
       <div className="w-full px-8 sm:px-12 lg:px-16 py-[1.1rem] flex items-center justify-between">
         {/* Logo */}
-        <a href="#hero" aria-label="We Hustle HR — home">
+        <a href="/#hero" aria-label="We Hustle HR — home">
           <img
             src="/logo-cream.svg"
             alt="We Hustle HR"
-            style={{ height: 43 }}
+            style={{ height: 52 }}
           />
         </a>
 
@@ -47,7 +48,7 @@ export default function Nav() {
             </a>
           ))}
           <a
-            href="#join"
+            href="/#join"
             className="bg-[#9B6BFF] text-white text-sm font-semibold px-5 py-2 rounded-full hover:bg-[#8557f5] transition-colors duration-200"
           >
             Join Us
@@ -57,7 +58,7 @@ export default function Nav() {
         {/* Mobile nav */}
         <div className="md:hidden flex items-center gap-3">
           <a
-            href="#join"
+            href="/#join"
             className="bg-[#9B6BFF] text-white text-sm font-semibold px-4 py-2 rounded-full hover:bg-[#8557f5] transition-colors duration-200"
           >
             Join Us

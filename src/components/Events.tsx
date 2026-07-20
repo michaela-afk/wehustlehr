@@ -1,15 +1,27 @@
-const eventTypes = [
+const monthlyItems = [
   {
-    title: "Meetups",
-    body: "Join local gatherings to meet fellow HR professionals, exchange ideas, and build meaningful connections face to face.",
+    title: "Live webinars",
+    body: "1–2 sessions with HR experts and practitioners.",
   },
   {
-    title: "Online Webinars",
-    body: "Learn from practitioners, industry experts, and community members sharing real experiences and practical insights.",
+    title: "Fresh articles",
+    body: "Covering the latest HR trends, ideas and best practices.",
   },
   {
-    title: "Slack Community",
-    body: "Stay connected between events. Ask questions, share challenges, exchange ideas, and learn from HR professionals across industries and countries.",
+    title: "Daily conversations",
+    body: "Tips and peer support inside our community space.",
+  },
+  {
+    title: "Practical case studies",
+    body: "Real HR examples you can learn from and apply.",
+  },
+  {
+    title: "Networking",
+    body: "Opportunities to connect with HR professionals from around the world.",
+  },
+  {
+    title: "In-person meetups",
+    body: "Strengthen relationships beyond the screen.",
   },
 ];
 
@@ -18,41 +30,34 @@ export default function Events() {
     <section id="events" className="bg-[#FAF9F7] py-24 px-6">
       <div className="max-w-6xl mx-auto">
         {/* Heading */}
-        <div className="text-center mb-6">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#1C1C2A] leading-tight">
-            Meet, learn, and grow
+        <div className="text-center mb-14">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold bg-[linear-gradient(135deg,#1C1C2A_0%,#4A3D7A_40%,#9B6BFF_100%)] bg-clip-text text-transparent leading-tight">
+            Every month you&apos;ll get
           </h2>
-          <div
-            className="mt-3 mx-auto h-[5px] rounded-full"
-            style={{ background: "#FFD84D", width: 80 }}
-          />
         </div>
 
-        {/* Intro body */}
-        <p className="text-center text-lg sm:text-xl text-[#1C1C2A]/70 leading-relaxed max-w-2xl mx-auto mb-14">
-          Whether you prefer in-person conversations, live learning, or daily discussions online, there are plenty of ways to connect with HR professionals from around the world.
-        </p>
-
-        {/* Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {eventTypes.map((event) => (
-            <div
-              key={event.title}
-              className="bg-white border border-[#1C1C2A]/10 rounded-2xl p-8 flex flex-col gap-4 shadow-sm hover:shadow-md transition-shadow duration-200"
+        {/* Monthly value cards */}
+        <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+          {monthlyItems.map((item) => (
+            <li
+              key={item.title}
+              className="bg-white rounded-2xl p-7 shadow-md flex flex-col gap-3 transition-all duration-200 ease-out hover:-translate-y-2 hover:shadow-xl"
             >
-              <div
-                className="w-10 h-1 rounded-full"
-                style={{ background: "#9B6BFF" }}
-              />
-              <h3 className="text-xl font-bold text-[#1C1C2A]">
-                {event.title}
+              <span
+                aria-hidden="true"
+                className="w-9 h-9 rounded-full text-base font-bold flex items-center justify-center bg-[linear-gradient(135deg,#1C1C2A_0%,#4A3D7A_40%,#9B6BFF_100%)] text-white"
+              >
+                ✓
+              </span>
+              <h3 className="text-lg font-bold text-[#1C1C2A]">
+                {item.title}
               </h3>
               <p className="text-[#1C1C2A]/65 leading-relaxed text-base">
-                {event.body}
+                {item.body}
               </p>
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );
