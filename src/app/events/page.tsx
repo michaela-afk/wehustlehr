@@ -36,15 +36,17 @@ export default function EventsPage() {
                 ))}
               </span>
             </h1>
-            <p className="text-lg sm:text-xl text-white font-semibold leading-relaxed">
+            <p className="text-lg sm:text-xl text-[#FDFAF0] font-semibold leading-relaxed">
               Our Autumn 2026 events are coming soon.
             </p>
-            <p className="text-lg sm:text-xl text-white font-semibold leading-relaxed mt-[1.2rem] mb-12 xl:whitespace-nowrap">
+            <p className="text-lg sm:text-xl text-[#FDFAF0] font-semibold leading-relaxed mt-[1.2rem] mb-12 xl:whitespace-nowrap">
               We&apos;re putting the finishing touches on the lineup. Join the
               community to hear about upcoming webinars, meetups and more.
             </p>
             <a
-              href="/#join"
+              href="https://docs.google.com/forms/d/e/1FAIpQLScdIckj9-RwOMc7Wqe7Q6TSQgZYGhYVtg6V3TNm5HD5cBULQg/viewform"
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-block bg-[#FFD84D] text-[#1C1C2A] text-sm font-bold px-8 py-4 rounded-full hover:bg-[#f5ce3a] transition-colors duration-200"
             >
               Join the community

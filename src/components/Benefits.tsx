@@ -6,6 +6,7 @@ const steps = [
   {
     title: "Join the community",
     body: "Sign up in less than a minute and become part of a global network of HR professionals.",
+    href: "https://docs.google.com/forms/d/e/1FAIpQLScdIckj9-RwOMc7Wqe7Q6TSQgZYGhYVtg6V3TNm5HD5cBULQg/viewform",
   },
   {
     title: "Get connected",
@@ -69,20 +70,40 @@ export default function Benefits() {
                   ↓
                 </div>
               )}
-              <div
-                className={`w-full md:flex-1 bg-white rounded-2xl p-8 flex flex-col gap-3 text-center ${reveal}`}
-                style={{ transitionDelay: `${i * 2 * STEP_DELAY}s` }}
-              >
-                <div className="mx-auto w-10 h-10 rounded-full bg-[#9B6BFF] text-white text-lg font-bold flex items-center justify-center">
-                  {i + 1}
+              {step.href ? (
+                <a
+                  href={step.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`w-full md:flex-1 bg-[#FDFAF0] rounded-2xl p-8 flex flex-col gap-3 text-center transition-all duration-200 ease-out hover:-translate-y-2 hover:shadow-xl ${reveal}`}
+                  style={{ transitionDelay: `${i * 2 * STEP_DELAY}s` }}
+                >
+                  <div className="mx-auto w-10 h-10 rounded-full bg-[#9B6BFF] text-[#FDFAF0] text-lg font-bold flex items-center justify-center">
+                    {i + 1}
+                  </div>
+                  <h3 className="text-xl font-bold text-[#1C1C2A]">
+                    {step.title}
+                  </h3>
+                  <p className="text-[#1C1C2A]/70 leading-relaxed text-base">
+                    {step.body}
+                  </p>
+                </a>
+              ) : (
+                <div
+                  className={`w-full md:flex-1 bg-[#FDFAF0] rounded-2xl p-8 flex flex-col gap-3 text-center ${reveal}`}
+                  style={{ transitionDelay: `${i * 2 * STEP_DELAY}s` }}
+                >
+                  <div className="mx-auto w-10 h-10 rounded-full bg-[#9B6BFF] text-[#FDFAF0] text-lg font-bold flex items-center justify-center">
+                    {i + 1}
+                  </div>
+                  <h3 className="text-xl font-bold text-[#1C1C2A]">
+                    {step.title}
+                  </h3>
+                  <p className="text-[#1C1C2A]/70 leading-relaxed text-base">
+                    {step.body}
+                  </p>
                 </div>
-                <h3 className="text-xl font-bold text-[#1C1C2A]">
-                  {step.title}
-                </h3>
-                <p className="text-[#1C1C2A]/70 leading-relaxed text-base">
-                  {step.body}
-                </p>
-              </div>
+              )}
             </div>
           ))}
         </div>

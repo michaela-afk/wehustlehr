@@ -1,5 +1,6 @@
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
+import SocialProof from "@/components/SocialProof";
 import About from "@/components/About";
 import Benefits from "@/components/Benefits";
 import Events from "@/components/Events";
@@ -12,7 +13,8 @@ export default function Home() {
       <Nav />
       <main>
         <Hero />
-<About />
+        <SocialProof />
+        <About />
         <Benefits />
         <Events />
         <JoinCTA />

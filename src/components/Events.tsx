@@ -41,11 +41,11 @@ export default function Events() {
           {monthlyItems.map((item) => (
             <li
               key={item.title}
-              className="bg-white rounded-2xl p-7 shadow-md flex flex-col gap-3 transition-all duration-200 ease-out hover:-translate-y-2 hover:shadow-xl"
+              className="bg-[#FDFAF0] rounded-2xl p-7 shadow-md flex flex-col gap-3 transition-all duration-200 ease-out hover:-translate-y-2 hover:shadow-xl"
             >
               <span
                 aria-hidden="true"
-                className="w-9 h-9 rounded-full text-base font-bold flex items-center justify-center bg-[linear-gradient(135deg,#1C1C2A_0%,#4A3D7A_40%,#9B6BFF_100%)] text-white"
+                className="w-9 h-9 rounded-full text-base font-bold flex items-center justify-center bg-[linear-gradient(135deg,#1C1C2A_0%,#4A3D7A_40%,#9B6BFF_100%)] text-[#FDFAF0]"
               >
                 ✓
               </span>

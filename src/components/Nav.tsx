@@ -48,8 +48,10 @@ export default function Nav() {
             </a>
           ))}
           <a
-            href="/#join"
-            className="bg-[#9B6BFF] text-white text-sm font-semibold px-5 py-2 rounded-full hover:bg-[#8557f5] transition-colors duration-200"
+            href="https://docs.google.com/forms/d/e/1FAIpQLScdIckj9-RwOMc7Wqe7Q6TSQgZYGhYVtg6V3TNm5HD5cBULQg/viewform"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-[#9B6BFF] text-[#FDFAF0] text-sm font-semibold px-5 py-2 rounded-full hover:bg-[#8557f5] transition-colors duration-200"
           >
             Join Us
           </a>
@@ -58,8 +60,10 @@ export default function Nav() {
         {/* Mobile nav */}
         <div className="md:hidden flex items-center gap-3">
           <a
-            href="/#join"
-            className="bg-[#9B6BFF] text-white text-sm font-semibold px-4 py-2 rounded-full hover:bg-[#8557f5] transition-colors duration-200"
+            href="https://docs.google.com/forms/d/e/1FAIpQLScdIckj9-RwOMc7Wqe7Q6TSQgZYGhYVtg6V3TNm5HD5cBULQg/viewform"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-[#9B6BFF] text-[#FDFAF0] text-sm font-semibold px-4 py-2 rounded-full hover:bg-[#8557f5] transition-colors duration-200"
           >
             Join Us
           </a>

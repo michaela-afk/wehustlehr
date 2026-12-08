@@ -25,7 +25,7 @@ export default function About() {
           {situations.map((question, i) => (
             <p
               key={question}
-              className={`bg-white shadow-md px-6 py-4 text-base sm:text-lg font-semibold text-[#1C1C2A] rounded-2xl transition-all duration-200 ease-out hover:-translate-y-2 hover:scale-105 hover:shadow-xl ${
+              className={`bg-[#FDFAF0] shadow-md px-6 py-4 text-base sm:text-lg font-semibold text-[#1C1C2A] rounded-2xl transition-all duration-200 ease-out hover:-translate-y-2 hover:scale-105 hover:shadow-xl ${
                 i % 2 === 0 ? "hover:-rotate-2" : "hover:rotate-2"
               }`}
             >

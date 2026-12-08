@@ -65,20 +65,21 @@ Static one-page marketing site. No backend, no forms, no CMS — all content is 
 **Stack:** Next.js 15 (App Router) · TypeScript strict · Tailwind CSS v4 · Inter via `next/font/google`
 
 **Page composition** — `src/app/page.tsx` assembles the page in order:
-`Nav → Hero → About → Benefits → Events → JoinCTA → Footer`
+`Nav → Hero → SocialProof → About → Benefits → Events → JoinCTA → Footer`
 
-Each section is a self-contained component in `src/components/`. Section IDs used for scroll navigation: `#hero`, `#about`, `#benefits`, `#events`, `#join`.
+Each section is a self-contained component in `src/components/`. Section IDs used for scroll navigation: `#hero`, `#about`, `#benefits`, `#events`, `#join`. `SocialProof` (trusted-by line + testimonials) has no nav anchor — it's a visual continuation of Hero's dark block, not a standalone nav destination.
 
 **Tailwind v4 — CSS-first config.** Custom tokens live in `src/app/globals.css` inside `@theme {}`, not in a `tailwind.config.ts`. To add a new color or font token, edit that block.
 
 | Token | Hex | Use |
 |---|---|---|
 | `--color-cream` | `#FAF9F7` | Page background, About and Events sections |
+| `--color-offwhite` | `#FDFAF0` | Card/bubble backgrounds and text-on-dark (replaces plain white) |
 | `--color-yellow` | `#FFD84D` | Benefits section background, accent bars |
 | `--color-purple` | `#9B6BFF` | Nav CTA, JoinCTA section background, card accents |
 | `--color-ink` | `#1C1C2A` | Text, Nav and Hero section backgrounds, Footer |
 
-**Section color blocking** (top to bottom): ink → cream → yellow → cream → purple → ink
+**Section color blocking** (top to bottom): ink (Hero gradient) → ink (SocialProof) → cream → yellow → cream → purple → ink
 
 **Client components:** `Nav` (scroll shadow listener) and `StatsBar` (IntersectionObserver counter animation). All other components are server components.
 
@@ -88,5 +89,7 @@ Each section is a self-contained component in `src/components/`. Section IDs use
 
 ## Placeholders still to fill in
 
-- Slack invite link (currently `#join` and `#`)
 - Newsletter signup URL
+
+All "Join Us" / "Join the community" CTAs link to the Google Form sign-up:
+`https://docs.google.com/forms/d/e/1FAIpQLScdIckj9-RwOMc7Wqe7Q6TSQgZYGhYVtg6V3TNm5HD5cBULQg/viewform`
