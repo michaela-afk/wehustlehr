@@ -7,7 +7,34 @@ export const size = {
 };
 export const contentType = "image/png";
 
-export default function Image() {
+const HEADLINE = "Better HR. Together.";
+const SUBTITLE =
+  "Connect with HR professionals from around the world, exchange practical know-how, learn from real experiences, and become part of a community that helps you grow faster.";
+const CTA = "Join the community";
+const FOOTER = "Superpowered by sloneek.com";
+
+async function loadGoogleFont(weight: number, text: string) {
+  const css = await (
+    await fetch(
+      `https://fonts.googleapis.com/css2?family=Inter:wght@${weight}&text=${encodeURIComponent(
+        text
+      )}`
+    )
+  ).text();
+  const match = css.match(/src: url\(([^)]+)\) format\('(?:opentype|truetype)'\)/);
+  if (match) {
+    const res = await fetch(match[1]);
+    if (res.ok) return res.arrayBuffer();
+  }
+  throw new Error("failed to load font data");
+}
+
+export default async function Image() {
+  const [interExtraBold, interSemiBold] = await Promise.all([
+    loadGoogleFont(800, HEADLINE),
+    loadGoogleFont(600, SUBTITLE + CTA + FOOTER),
+  ]);
+
   return new ImageResponse(
     (
       <div
@@ -18,75 +45,22 @@ export default function Image() {
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          position: "relative",
           background:
-            "linear-gradient(135deg, #1C1C2A 0%, #4A3D7A 45%, #9B6BFF 100%)",
-          overflow: "hidden",
+            "linear-gradient(135deg, #1C1C2A 0%, #4A3D7A 40%, #9B6BFF 100%)",
+          padding: "0 90px",
         }}
       >
-        {/* Decorative accents */}
-        <div
-          style={{
-            position: "absolute",
-            top: -140,
-            right: -120,
-            width: 420,
-            height: 420,
-            borderRadius: 999,
-            background: "rgba(255, 216, 77, 0.18)",
-          }}
-        />
-        <div
-          style={{
-            position: "absolute",
-            bottom: -160,
-            left: -100,
-            width: 380,
-            height: 380,
-            borderRadius: 999,
-            background: "rgba(253, 250, 240, 0.08)",
-          }}
-        />
-
-        {/* Wordmark */}
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: 10,
-            marginBottom: 44,
-          }}
-        >
-          <div
-            style={{
-              width: 14,
-              height: 14,
-              borderRadius: 999,
-              background: "#FFD84D",
-            }}
-          />
-          <div
-            style={{
-              fontSize: 26,
-              fontWeight: 700,
-              letterSpacing: 6,
-              color: "#FDFAF0",
-              textTransform: "uppercase",
-            }}
-          >
-            We hustle HR
-          </div>
-        </div>
-
         {/* Headline */}
         <div
           style={{
             display: "flex",
-            fontSize: 84,
+            fontSize: 80,
             fontWeight: 800,
+            fontFamily: "Inter",
             color: "#FAF9F7",
-            letterSpacing: -2,
-            lineHeight: 1.05,
+            letterSpacing: "-0.02em",
+            lineHeight: 1.1,
+            textAlign: "center",
           }}
         >
           Better HR.&nbsp;
@@ -98,37 +72,57 @@ export default function Image() {
           style={{
             display: "flex",
             marginTop: 32,
-            fontSize: 28,
-            fontWeight: 500,
-            color: "rgba(253, 250, 240, 0.78)",
-            maxWidth: 840,
+            fontSize: 26,
+            fontWeight: 600,
+            fontFamily: "Inter",
+            color: "#FDFAF0",
+            maxWidth: 860,
             textAlign: "center",
             justifyContent: "center",
-            lineHeight: 1.4,
+            lineHeight: 1.5,
           }}
         >
-          A global community for HR people who want to learn faster, connect
-          deeper, and grow together.
+          {SUBTITLE}
         </div>
 
-        {/* URL pill */}
+        {/* CTA */}
         <div
           style={{
             display: "flex",
-            marginTop: 52,
-            padding: "14px 36px",
+            marginTop: 44,
+            padding: "20px 48px",
             borderRadius: 999,
-            background: "rgba(253, 250, 240, 0.1)",
-            border: "1px solid rgba(253, 250, 240, 0.25)",
-            color: "#FAF9F7",
-            fontSize: 24,
+            background: "#FFD84D",
+            color: "#1C1C2A",
+            fontSize: 22,
             fontWeight: 600,
+            fontFamily: "Inter",
           }}
         >
-          wehustlehr.com
+          {CTA}
+        </div>
+
+        {/* Superpowered by */}
+        <div
+          style={{
+            display: "flex",
+            marginTop: 32,
+            fontSize: 18,
+            fontWeight: 600,
+            fontFamily: "Inter",
+            color: "rgba(253, 250, 240, 0.6)",
+          }}
+        >
+          {FOOTER}
         </div>
       </div>
     ),
-    { ...size }
+    {
+      ...size,
+      fonts: [
+        { name: "Inter", data: interExtraBold, weight: 800, style: "normal" },
+        { name: "Inter", data: interSemiBold, weight: 600, style: "normal" },
+      ],
+    }
   );
 }
